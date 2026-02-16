@@ -1,0 +1,1726 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>College Hub - Tamil Nadu</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --primary: #2563eb; --primary-dark: #1e40af;
+            --secondary: #10b981; --danger: #ef4444;
+            --warning: #f59e0b; --light: #f3f4f6;
+            --white: #ffffff; --text: #111827;
+            --muted: #6b7280; --border: #e5e7eb;
+            --shadow: 0 1px 3px rgba(0,0,0,0.1);
+            --shadow-lg: 0 10px 15px -3px rgba(0,0,0,0.1);
+        }
+        body { font-family:'Segoe UI',sans-serif; background:linear-gradient(135deg,#667eea,#764ba2); min-height:100vh; color:var(--text); }
+        .app { max-width:1400px; margin:0 auto; padding:20px; }
+        .page { display:none; }
+        .page.active { display:block; animation:fadeIn .3s ease; }
+        @keyframes fadeIn { from{opacity:0;transform:translateY(10px)} to{opacity:1;transform:translateY(0)} }
+
+        /* ===================== ENHANCED LOGIN/SIGNUP ===================== */
+        .login-wrap { display:flex; justify-content:center; align-items:center; min-height:100vh; padding:20px; }
+        .login-container { display:flex; background:var(--white); border-radius:20px; box-shadow:0 25px 50px rgba(0,0,0,0.2); overflow:hidden; max-width:900px; width:100%; }
+        .login-left { flex:1; background:linear-gradient(135deg,#667eea,#764ba2); padding:50px 40px; color:white; display:flex; flex-direction:column; justify-content:center; }
+        .login-left h1 { font-size:38px; margin-bottom:16px; font-weight:700; }
+        .login-left p { font-size:16px; opacity:0.95; line-height:1.6; margin-bottom:30px; }
+        .feature-list { list-style:none; }
+        .feature-item { display:flex; align-items:center; gap:12px; margin-bottom:16px; font-size:15px; }
+        .feature-icon { width:32px; height:32px; background:rgba(255,255,255,0.2); border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:16px; }
+        .login-right { flex:1; padding:50px 40px; }
+        .login-logo { text-align:center; margin-bottom:32px; }
+        .login-logo h2 { color:var(--primary); font-size:28px; font-weight:700; }
+        .login-logo p { color:var(--muted); font-size:14px; margin-top:6px; }
+        .form-group { margin-bottom:20px; }
+        .form-group label { display:block; margin-bottom:8px; font-weight:600; font-size:14px; color:var(--text); }
+        .form-group input, .form-group select { width:100%; padding:12px 16px; border:2px solid var(--border); border-radius:10px; font-size:14px; transition:.3s; }
+        .form-group input:focus, .form-group select:focus { outline:none; border-color:var(--primary); box-shadow:0 0 0 4px rgba(37,99,235,.1); }
+        .btn { width:100%; padding:14px; background:var(--primary); color:#fff; border:none; border-radius:10px; font-size:16px; font-weight:600; cursor:pointer; transition:.3s; margin-top:8px; }
+        .btn:hover { background:var(--primary-dark); transform:translateY(-2px); box-shadow:0 8px 16px rgba(37,99,235,0.3); }
+        .btn-green { background:var(--secondary); }
+        .btn-green:hover { background:#059669; box-shadow:0 8px 16px rgba(16,185,129,0.3); }
+        .login-divider { text-align:center; margin:24px 0; color:var(--muted); font-size:13px; position:relative; }
+        .login-divider::before, .login-divider::after { content:''; position:absolute; top:50%; width:42%; height:1px; background:var(--border); }
+        .login-divider::before { left:0; } .login-divider::after { right:0; }
+        .login-links { text-align:center; font-size:14px; color:var(--muted); }
+        .login-links a { color:var(--primary); text-decoration:none; font-weight:600; transition:.3s; }
+        .login-links a:hover { color:var(--primary-dark); text-decoration:underline; }
+        .msg { padding:12px; border-radius:10px; margin-bottom:16px; font-size:14px; display:none; }
+        .msg-err { background:#fee2e2; color:#991b1b; border-left:4px solid #ef4444; }
+        .msg-ok  { background:#d1fae5; color:#065f46; border-left:4px solid #10b981; }
+        .password-toggle { position:relative; }
+        .password-toggle input { padding-right:45px; }
+        .password-toggle-btn { position:absolute; right:12px; top:50%; transform:translateY(-50%); background:none; border:none; cursor:pointer; font-size:18px; color:var(--muted); transition:.3s; }
+        .password-toggle-btn:hover { color:var(--text); }
+
+        @media(max-width:768px){ 
+            .login-container { flex-direction:column; }
+            .login-left { padding:30px 20px; }
+            .login-right { padding:30px 20px; }
+        }
+
+        /* ===================== ENHANCED DASHBOARD ===================== */
+        .dash-header { background:#fff; padding:24px 32px; border-radius:16px; box-shadow:var(--shadow-lg); margin-bottom:28px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px; }
+        .dash-title h1 { color:var(--primary); font-size:28px; font-weight:700; }
+        .dash-title p  { color:var(--muted); font-size:14px; margin-top:4px; }
+        .user-row { display:flex; align-items:center; gap:16px; }
+        .avatar { width:50px; height:50px; background:linear-gradient(135deg,var(--primary),#7c3aed); color:#fff; border-radius:50%; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:20px; box-shadow:0 4px 12px rgba(37,99,235,0.3); }
+        .user-info { display:flex; flex-direction:column; }
+        .user-name { font-size:16px; font-weight:700; color:var(--text); }
+        .user-role { font-size:13px; color:var(--muted); }
+        .logout-btn { padding:10px 20px; background:var(--danger); color:#fff; border:none; border-radius:10px; cursor:pointer; font-weight:600; transition:.3s; font-size:14px; }
+        .logout-btn:hover { background:#dc2626; transform:translateY(-2px); box-shadow:0 6px 12px rgba(239,68,68,0.3); }
+
+        .stats-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:20px; margin-bottom:32px; }
+        .stat-card { background:#fff; padding:24px; border-radius:16px; box-shadow:var(--shadow); text-align:center; transition:.3s; position:relative; overflow:hidden; }
+        .stat-card::before { content:''; position:absolute; top:0; left:0; width:100%; height:4px; background:linear-gradient(90deg,var(--primary),#7c3aed); }
+        .stat-card:hover { transform:translateY(-6px); box-shadow:var(--shadow-lg); }
+        .stat-icon { font-size:32px; margin-bottom:12px; }
+        .stat-num { font-size:36px; font-weight:700; color:var(--primary); margin-bottom:8px; }
+        .stat-lbl { font-size:13px; color:var(--muted); text-transform:uppercase; letter-spacing:.6px; font-weight:600; }
+
+        .main-grid { display:grid; grid-template-columns:320px 1fr; gap:28px; }
+        @media(max-width:968px){ .main-grid{ grid-template-columns:1fr; } }
+
+        /* ===================== ENHANCED SIDEBAR WITH COLLAPSIBLE DISTRICTS ===================== */
+        .sidebar { background:#fff; padding:24px; border-radius:16px; box-shadow:var(--shadow); height:fit-content; position:sticky; top:20px; }
+        .sidebar h2 { color:var(--primary); font-size:20px; margin-bottom:20px; padding-bottom:14px; border-bottom:2px solid var(--border); font-weight:700; }
+        .dist-search { position:relative; margin-bottom:20px; }
+        .dist-search input { width:100%; padding:12px 16px 12px 40px; border:2px solid var(--border); border-radius:10px; font-size:14px; transition:.3s; }
+        .dist-search input:focus { border-color:var(--primary); box-shadow:0 0 0 4px rgba(37,99,235,.1); outline:none; }
+        .dist-search::before { content:'🔍'; position:absolute; left:14px; top:50%; transform:translateY(-50%); font-size:16px; }
+        .dist-list { max-height:520px; overflow-y:auto; }
+        
+        /* Collapsible District Item */
+        .dist-item-wrapper { margin-bottom:8px; }
+        .dist-item { 
+            padding:14px 16px; 
+            background:var(--light); 
+            border-radius:10px; 
+            cursor:pointer; 
+            transition:.3s; 
+            font-size:14px; 
+            font-weight:600; 
+            display:flex; 
+            justify-content:space-between; 
+            align-items:center; 
+            border:2px solid transparent; 
+        }
+        .dist-item:hover { background:var(--primary); color:#fff; transform:translateX(6px); border-color:var(--primary); }
+        .dist-item.active { background:var(--primary); color:#fff; border-color:var(--primary); }
+        .dist-header { display:flex; justify-content:space-between; align-items:center; width:100%; }
+        .dist-arrow { transition:transform 0.3s; font-size:12px; margin-left:8px; }
+        .dist-item.expanded .dist-arrow { transform:rotate(180deg); }
+        .dist-count { 
+            background:#fff; 
+            color:var(--primary); 
+            padding:4px 10px; 
+            border-radius:16px; 
+            font-size:12px; 
+            font-weight:700; 
+            min-width:32px; 
+            text-align:center; 
+        }
+        .dist-item.active .dist-count { background:rgba(255,255,255,.95); color:var(--primary); }
+        .dist-item:hover .dist-count { background:rgba(255,255,255,.95); color:var(--primary); }
+        
+        /* College List inside District */
+        .college-list { 
+            max-height:0; 
+            overflow:hidden; 
+            transition:max-height 0.3s ease-out; 
+            padding-left:10px; 
+        }
+        .college-list.expanded { 
+            max-height:500px; 
+            transition:max-height 0.5s ease-in; 
+        }
+        .college-item { 
+            padding:10px 12px; 
+            margin:6px 0; 
+            background:#f9fafb; 
+            border-radius:8px; 
+            font-size:13px; 
+            color:var(--text); 
+            border-left:3px solid var(--primary); 
+            transition:.2s; 
+            cursor:pointer; 
+        }
+        .college-item:hover { 
+            background:#e0e7ff; 
+            transform:translateX(4px); 
+        }
+        
+        .dist-list::-webkit-scrollbar { width:6px; }
+        .dist-list::-webkit-scrollbar-thumb { background:var(--primary); border-radius:10px; }
+
+        /* ===================== ENHANCED COLLEGE AREA ===================== */
+        .college-area { background:#fff; padding:32px; border-radius:16px; box-shadow:var(--shadow); min-height:600px; }
+        .college-area-hdr { margin-bottom:24px; padding-bottom:20px; border-bottom:2px solid var(--border); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px; }
+        .college-area-hdr h2 { color:var(--primary); font-size:24px; font-weight:700; }
+        .college-area-hdr p  { color:var(--muted); font-size:14px; margin-top:4px; }
+        .hdr-btns { display:flex; gap:10px; flex-wrap:wrap; }
+        .action-pill { padding:10px 20px; background:var(--secondary); color:#fff; border:none; border-radius:10px; cursor:pointer; font-weight:600; transition:.3s; font-size:14px; display:flex; align-items:center; gap:8px; }
+        .action-pill:hover { background:#059669; transform:translateY(-2px); box-shadow:0 6px 12px rgba(16,185,129,0.3); }
+        .action-pill.clear { background:var(--warning); }
+        .action-pill.clear:hover { background:#d97706; box-shadow:0 6px 12px rgba(245,158,11,0.3); }
+        
+        .college-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:20px; }
+        .college-card { background:var(--light); padding:20px; border-radius:12px; border-left:5px solid var(--primary); transition:.3s; position:relative; }
+        .college-card:hover { transform:translateY(-6px); box-shadow:0 12px 24px rgba(0,0,0,0.1); }
+        .card-hdr { display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:12px; }
+        .card-hdr h3 { color:var(--text); font-size:16px; line-height:1.5; flex:1; font-weight:600; }
+        .fav-btn { background:none; border:none; cursor:pointer; font-size:22px; padding:4px; transition:.3s; }
+        .fav-btn:hover { transform:scale(1.25); }
+        .badge { display:inline-block; padding:4px 12px; border-radius:20px; font-size:11px; font-weight:700; color:#fff; text-transform:uppercase; letter-spacing:.5px; }
+        .badge.engineering { background:#3b82f6; }
+        .badge.arts        { background:#8b5cf6; }
+        .badge.medical     { background:#ef4444; }
+        .badge.university  { background:#f59e0b; }
+        .college-link { display:inline-flex; align-items:center; gap:8px; color:var(--primary); text-decoration:none; font-size:13px; font-weight:600; margin-top:10px; transition:.3s; }
+        .college-link:hover { color:var(--primary-dark); gap:12px; }
+        .empty { text-align:center; padding:80px 20px; }
+        .empty-icon { font-size:64px; margin-bottom:16px; opacity:.3; }
+        .empty h3 { font-size:20px; margin-bottom:10px; color:var(--text); }
+        .empty p  { font-size:14px; color:var(--muted); }
+
+        /* ===================== ADMIN PANEL ===================== */
+        .admin-wrap { max-width:1200px; margin:0 auto; }
+        .admin-hdr { background:#fff; padding:28px 32px; border-radius:16px; box-shadow:var(--shadow); margin-bottom:28px; }
+        .admin-hdr-top { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px; }
+        .admin-tabs { display:flex; gap:10px; margin-top:20px; flex-wrap:wrap; }
+        .tab-btn { padding:12px 24px; background:var(--light); border:none; border-radius:10px; cursor:pointer; font-weight:600; transition:.3s; font-size:14px; }
+        .tab-btn.active { background:var(--primary); color:#fff; box-shadow:0 4px 12px rgba(37,99,235,0.3); }
+        .admin-body { background:#fff; padding:32px; border-radius:16px; box-shadow:var(--shadow); }
+        .admin-sec { display:none; }
+        .admin-sec.active { display:block; }
+        .form-row { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:20px; margin-bottom:20px; }
+        .data-table { width:100%; border-collapse:collapse; margin-top:20px; display:block; overflow-x:auto; }
+        .data-table thead,.data-table tbody { display:table; width:100%; table-layout:fixed; }
+        .data-table th,.data-table td { padding:14px; text-align:left; border-bottom:1px solid var(--border); font-size:13px; }
+        .data-table th { background:var(--light); font-weight:700; color:var(--text); }
+        .data-table tr:hover { background:var(--light); }
+        .act-btn { padding:6px 14px; border:none; border-radius:8px; cursor:pointer; font-size:12px; font-weight:600; margin-right:6px; transition:.3s; }
+        .act-btn.del { background:var(--danger); color:#fff; }
+        .act-btn:hover { transform:scale(1.08); box-shadow:0 4px 8px rgba(0,0,0,0.2); }
+
+        /* ===================== ENHANCED CHATBOT ===================== */
+        #chatbotToggle {
+            position:fixed; bottom:28px; right:28px; width:64px; height:64px;
+            background:linear-gradient(135deg,#2563eb,#7c3aed);
+            color:#fff; border:none; border-radius:50%; font-size:28px;
+            cursor:pointer; box-shadow:0 8px 24px rgba(37,99,235,.5);
+            z-index:999; transition:.3s; display:flex; align-items:center; justify-content:center;
+        }
+        #chatbotToggle:hover { transform:scale(1.15) rotate(15deg); }
+        #chatbotToggle .pulse {
+            position:absolute; width:100%; height:100%; border-radius:50%;
+            background:rgba(37,99,235,.4); animation:pulse 2s infinite;
+        }
+        @keyframes pulse { 0%{transform:scale(1);opacity:.7} 70%{transform:scale(1.6);opacity:0} 100%{opacity:0} }
+
+        #chatbotWindow {
+            position:fixed; bottom:110px; right:28px;
+            width:420px; height:600px;
+            background:#fff; border-radius:20px;
+            box-shadow:0 20px 60px rgba(0,0,0,.3);
+            z-index:1000; display:none; flex-direction:column;
+            overflow:hidden; animation:slideUp .3s ease;
+        }
+        #chatbotWindow.open { display:flex; }
+        @keyframes slideUp { from{transform:translateY(30px);opacity:0} to{transform:translateY(0);opacity:1} }
+
+        .chat-header {
+            background:linear-gradient(135deg,#2563eb,#7c3aed);
+            padding:20px 22px; display:flex; justify-content:space-between; align-items:center;
+        }
+        .chat-header-left { display:flex; align-items:center; gap:14px; }
+        .chat-avatar { width:46px; height:46px; background:rgba(255,255,255,.2); border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:22px; }
+        .chat-title { color:#fff; font-weight:700; font-size:17px; }
+        .chat-status { color:rgba(255,255,255,.9); font-size:12px; }
+        .chat-status .dot { display:inline-block; width:8px; height:8px; background:#4ade80; border-radius:50%; margin-right:6px; animation:blink 1.5s infinite; }
+        @keyframes blink { 0%,100%{opacity:1} 50%{opacity:.3} }
+        .chat-controls { display:flex; gap:8px; }
+        .chat-ctrl-btn { background:rgba(255,255,255,.2); border:none; color:#fff; width:36px; height:36px; border-radius:10px; cursor:pointer; font-size:16px; transition:.3s; display:flex; align-items:center; justify-content:center; }
+        .chat-ctrl-btn:hover { background:rgba(255,255,255,.35); transform:scale(1.1); }
+
+        .chat-messages { flex:1; overflow-y:auto; padding:18px; display:flex; flex-direction:column; gap:14px; background:#f8faff; }
+        .chat-messages::-webkit-scrollbar { width:5px; }
+        .chat-messages::-webkit-scrollbar-thumb { background:#c7d2fe; border-radius:10px; }
+
+        .msg-bubble { max-width:85%; display:flex; flex-direction:column; gap:5px; animation:bubbleIn .3s ease; }
+        @keyframes bubbleIn { from{opacity:0;transform:scale(.9)} to{opacity:1;transform:scale(1)} }
+        .msg-bubble.bot { align-self:flex-start; }
+        .msg-bubble.user { align-self:flex-end; }
+        .bubble-text { padding:12px 16px; border-radius:16px; font-size:14px; line-height:1.6; word-break:break-word; }
+        .bot  .bubble-text { background:#fff; color:var(--text); border-bottom-left-radius:4px; box-shadow:0 2px 6px rgba(0,0,0,.08); }
+        .user .bubble-text { background:linear-gradient(135deg,#2563eb,#7c3aed); color:#fff; border-bottom-right-radius:4px; }
+        .bubble-time { font-size:11px; color:var(--muted); align-self:flex-end; }
+        
+        /* More Options Button */
+        .more-options-btn {
+            display:inline-block; margin-top:10px; padding:8px 16px;
+            background:linear-gradient(135deg,#2563eb,#7c3aed); color:#fff;
+            border:none; border-radius:20px; font-size:12px; font-weight:600;
+            cursor:pointer; transition:.3s;
+        }
+        .more-options-btn:hover { transform:scale(1.05); box-shadow:0 4px 12px rgba(37,99,235,0.4); }
+
+        .typing-indicator { display:none; align-self:flex-start; background:#fff; padding:14px 18px; border-radius:16px; border-bottom-left-radius:4px; box-shadow:0 2px 6px rgba(0,0,0,.08); }
+        .typing-indicator.show { display:flex; gap:6px; align-items:center; }
+        .typing-dot { width:8px; height:8px; border-radius:50%; background:#9ca3af; animation:typing .9s infinite; }
+        .typing-dot:nth-child(2) { animation-delay:.2s; }
+        .typing-dot:nth-child(3) { animation-delay:.4s; }
+        @keyframes typing { 0%,80%,100%{transform:scale(.8);opacity:.5} 40%{transform:scale(1);opacity:1} }
+
+        .quick-replies { padding:12px 18px; background:#fff; border-top:1px solid var(--border); display:flex; gap:8px; flex-wrap:wrap; }
+        .qr-btn { padding:8px 14px; background:#ede9fe; color:#7c3aed; border:none; border-radius:20px; font-size:12px; cursor:pointer; transition:.3s; white-space:nowrap; font-weight:600; }
+        .qr-btn:hover { background:#7c3aed; color:#fff; transform:scale(1.05); }
+
+        .chat-input-area { padding:16px 18px; background:#fff; border-top:1px solid var(--border); }
+        .chat-input-row { display:flex; gap:10px; align-items:center; }
+        #chatInput { flex:1; padding:12px 16px; border:2px solid var(--border); border-radius:12px; font-size:14px; outline:none; transition:.3s; }
+        #chatInput:focus { border-color:var(--primary); box-shadow:0 0 0 4px rgba(37,99,235,.1); }
+        .send-btn { width:46px; height:46px; background:var(--primary); color:#fff; border:none; border-radius:12px; cursor:pointer; font-size:20px; transition:.3s; display:flex; align-items:center; justify-content:center; }
+        .send-btn:hover { background:var(--primary-dark); transform:scale(1.08); }
+        .voice-btn { width:46px; height:46px; background:#f3f4f6; color:var(--muted); border:none; border-radius:12px; cursor:pointer; font-size:20px; transition:.3s; display:flex; align-items:center; justify-content:center; }
+        .voice-btn:hover { background:#e5e7eb; transform:scale(1.08); }
+        .voice-btn.listening { background:#ef4444; color:#fff; animation:voicePulse .8s infinite; }
+        @keyframes voicePulse { 0%,100%{transform:scale(1)} 50%{transform:scale(1.12)} }
+
+        .voice-indicator { text-align:center; font-size:12px; color:var(--muted); margin-top:8px; height:18px; }
+
+        #speakingBar { display:none; gap:3px; align-items:center; justify-content:center; padding:10px 0; }
+        #speakingBar.show { display:flex; }
+        .bar { width:4px; background:#7c3aed; border-radius:4px; animation:bar 1s infinite; }
+        .bar:nth-child(1){height:10px;animation-delay:0s}
+        .bar:nth-child(2){height:18px;animation-delay:.1s}
+        .bar:nth-child(3){height:14px;animation-delay:.2s}
+        .bar:nth-child(4){height:22px;animation-delay:.3s}
+        .bar:nth-child(5){height:12px;animation-delay:.4s}
+        @keyframes bar { 0%,100%{transform:scaleY(.5)} 50%{transform:scaleY(1.4)} }
+
+        @media(max-width:480px){
+            #chatbotWindow { width:calc(100vw - 20px); right:10px; height:calc(100vh - 120px); }
+        }
+    </style>
+</head>
+<body>
+<div class="app">
+
+    <!-- ===================== ENHANCED LOGIN PAGE ===================== -->
+    <div id="loginPage" class="page active">
+        <div class="login-wrap">
+            <div class="login-container">
+                <div class="login-left">
+                    <h1>🎓 College Hub</h1>
+                    <p>Your comprehensive guide to Tamil Nadu's top educational institutions</p>
+                    <ul class="feature-list">
+                        <li class="feature-item"><div class="feature-icon">📍</div><span>Explore 8 Districts</span></li>
+                        <li class="feature-item"><div class="feature-icon">🏫</div><span>150+ Verified Colleges</span></li>
+                        <li class="feature-item"><div class="feature-icon">🤖</div><span>AI-Powered Search</span></li>
+                        <li class="feature-item"><div class="feature-icon">⭐</div><span>Save Favorites</span></li>
+                        <li class="feature-item"><div class="feature-icon">🎤</div><span>Voice Assistant</span></li>
+                    </ul>
+                </div>
+                
+                <div class="login-right">
+                    <div class="login-logo">
+                        <h2 id="formTitle">Welcome Back</h2>
+                        <p id="formSubtitle">Sign in to continue your journey</p>
+                    </div>
+                    
+                    <div id="loginErr" class="msg msg-err"></div>
+                    <div id="loginOk"  class="msg msg-ok"></div>
+
+                    <!-- LOGIN FORM -->
+                    <form id="loginForm">
+                        <div class="form-group">
+                            <label>Username</label>
+                            <input id="lgUser" placeholder="Enter your username" required autocomplete="username">
+                        </div>
+                        <div class="form-group password-toggle">
+                            <label>Password</label>
+                            <input id="lgPass" type="password" placeholder="Enter your password" required autocomplete="current-password">
+                            <button type="button" class="password-toggle-btn" onclick="togglePassword('lgPass')">👁️</button>
+                        </div>
+                        <button class="btn" type="submit">Sign In</button>
+                    </form>
+
+                    <!-- SIGNUP FORM -->
+                    <form id="signupForm" style="display:none">
+                        <div class="form-group">
+                            <label>Full Name</label>
+                            <input id="suName" placeholder="Enter your full name" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Username</label>
+                            <input id="suUser" placeholder="Choose a username" required autocomplete="username">
+                        </div>
+                        <div class="form-group">
+                            <label>Email Address</label>
+                            <input id="suEmail" type="email" placeholder="your.email@example.com" required autocomplete="email">
+                        </div>
+                        <div class="form-group password-toggle">
+                            <label>Password</label>
+                            <input id="suPass" type="password" placeholder="Minimum 6 characters" required autocomplete="new-password">
+                            <button type="button" class="password-toggle-btn" onclick="togglePassword('suPass')">👁️</button>
+                        </div>
+                        <div class="form-group password-toggle">
+                            <label>Confirm Password</label>
+                            <input id="suPass2" type="password" placeholder="Re-enter your password" required autocomplete="new-password">
+                            <button type="button" class="password-toggle-btn" onclick="togglePassword('suPass2')">👁️</button>
+                        </div>
+                        <button class="btn btn-green" type="submit">Create Account</button>
+                    </form>
+
+                    <div class="login-divider">OR</div>
+                    
+                    <div class="login-links">
+                        <a href="#" id="toggleLink">Don't have an account? Sign up</a>
+                        <br><br>
+                        <a href="#" id="adminLink">🔐 Admin Access</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================== ENHANCED DASHBOARD ===================== -->
+    <div id="dashPage" class="page">
+        <div class="dash-header">
+            <div class="dash-title">
+                <h1>🎓 College Hub Dashboard</h1>
+                <p>Explore colleges across 8 districts in Tamil Nadu</p>
+            </div>
+            <div class="user-row">
+                <div class="avatar" id="userAvatar">U</div>
+                <div class="user-info">
+                    <div class="user-name" id="userName">User</div>
+                    <div class="user-role" id="userRole">Student</div>
+                </div>
+                <button class="logout-btn" id="logoutBtn">Logout</button>
+            </div>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon">📍</div>
+                <div class="stat-num" id="statDist">8</div>
+                <div class="stat-lbl">Districts</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">🏫</div>
+                <div class="stat-num" id="statColl">0</div>
+                <div class="stat-lbl">Total Colleges</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">⭐</div>
+                <div class="stat-num" id="statFav">0</div>
+                <div class="stat-lbl">My Favourites</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">✓</div>
+                <div class="stat-num" id="statVis">0</div>
+                <div class="stat-lbl">Districts Viewed</div>
+            </div>
+        </div>
+
+        <div class="main-grid">
+            <div class="sidebar">
+                <h2>📍 Districts</h2>
+                <div class="dist-search">
+                    <input id="distSearch" placeholder="Search districts…" autocomplete="off">
+                </div>
+                <div class="dist-list" id="distList"></div>
+            </div>
+            
+            <div class="college-area">
+                <div class="college-area-hdr">
+                    <div>
+                        <h2 id="selDistName">Select a District</h2>
+                        <p id="collCount">Choose a district to view colleges</p>
+                    </div>
+                    <div class="hdr-btns">
+                        <button class="action-pill clear" id="clearBtn" style="display:none">
+                            <span>🔄</span><span>Clear Results</span>
+                        </button>
+                        <button class="action-pill" id="exportBtn" style="display:none">
+                            <span>📥</span><span>Export</span>
+                        </button>
+                        <button class="action-pill" id="favBtn">
+                            <span>⭐</span><span>Favourites</span>
+                        </button>
+                    </div>
+                </div>
+                <div id="collGrid" class="college-grid">
+                    <div class="empty">
+                        <div class="empty-icon">🎓</div>
+                        <h3>No District Selected</h3>
+                        <p>Select a district from the sidebar to view colleges</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================== ADMIN PAGE ===================== -->
+    <div id="adminPage" class="page">
+        <div class="admin-wrap">
+            <div class="admin-hdr">
+                <div class="admin-hdr-top">
+                    <div>
+                        <h1>⚙️ Admin Panel</h1>
+                        <p style="color:var(--muted);margin-top:6px;font-size:14px">Manage users and colleges</p>
+                    </div>
+                    <button class="logout-btn" id="adminBack">← Back to Login</button>
+                </div>
+                <div class="admin-tabs">
+                    <button class="tab-btn active" data-tab="users">👥 Users</button>
+                    <button class="tab-btn" data-tab="colleges">🏫 Colleges</button>
+                    <button class="tab-btn" data-tab="stats">📊 Statistics</button>
+                </div>
+            </div>
+            <div class="admin-body">
+                <!-- Users Tab -->
+                <div id="usersTab" class="admin-sec active">
+                    <h2>Create User</h2>
+                    <div id="uOk" class="msg msg-ok"></div>
+                    <div id="uErr" class="msg msg-err"></div>
+                    <form id="createUserForm">
+                        <div class="form-row">
+                            <div class="form-group"><label>Full Name</label><input id="nuName" required></div>
+                            <div class="form-group"><label>Username</label><input id="nuUser" required></div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group"><label>Email</label><input id="nuEmail" type="email" required></div>
+                            <div class="form-group"><label>Password</label><input id="nuPass" type="password" required></div>
+                        </div>
+                        <div class="form-group">
+                            <label>Role</label>
+                            <select id="nuRole" style="max-width:280px;padding:12px 16px;border:2px solid var(--border);border-radius:10px;width:100%">
+                                <option value="student">Student</option>
+                                <option value="admin">Admin</option>
+                            </select>
+                        </div>
+                        <button class="btn btn-green" style="max-width:220px">Create User</button>
+                    </form>
+                    <h2 style="margin-top:40px">Existing Users</h2>
+                    <table class="data-table">
+                        <thead><tr><th>Name</th><th>Username</th><th>Email</th><th>Role</th><th>Action</th></tr></thead>
+                        <tbody id="usersTbody"></tbody>
+                    </table>
+                </div>
+                
+                <!-- Colleges Tab -->
+                <div id="collegesTab" class="admin-sec">
+                    <h2>Add College</h2>
+                    <div id="cOk" class="msg msg-ok"></div>
+                    <div id="cErr" class="msg msg-err"></div>
+                    <form id="addCollForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>District</label>
+                                <select id="ncDist" required><option value="">Select district</option></select>
+                            </div>
+                            <div class="form-group">
+                                <label>College Name</label>
+                                <input id="ncName" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>College URL</label>
+                            <input id="ncUrl" type="url" placeholder="https://…" required>
+                        </div>
+                        <button class="btn btn-green" style="max-width:220px">Add College</button>
+                    </form>
+                    <h2 style="margin-top:40px">Manage Colleges</h2>
+                    <div class="form-group">
+                        <label>Filter by District</label>
+                        <select id="filterDist" style="max-width:280px;padding:12px 16px;border:2px solid var(--border);border-radius:10px;width:100%">
+                            <option value="">All Districts</option>
+                        </select>
+                    </div>
+                    <table class="data-table">
+                        <thead><tr><th>District</th><th>College</th><th>URL</th><th>Action</th></tr></thead>
+                        <tbody id="collTbody"></tbody>
+                    </table>
+                </div>
+                
+                <!-- Stats Tab -->
+                <div id="statsTab" class="admin-sec">
+                    <h2>📊 Statistics</h2>
+                    <div class="stats-grid" style="margin-top:24px">
+                        <div class="stat-card"><div class="stat-num" id="aUsers">0</div><div class="stat-lbl">Total Users</div></div>
+                        <div class="stat-card"><div class="stat-num" id="aDists">8</div><div class="stat-lbl">Districts</div></div>
+                        <div class="stat-card"><div class="stat-num" id="aColls">0</div><div class="stat-lbl">Total Colleges</div></div>
+                        <div class="stat-card"><div class="stat-num" id="aAvg">0</div><div class="stat-lbl">Avg / District</div></div>
+                    </div>
+                    <table class="data-table" style="margin-top:32px">
+                        <thead><tr><th>#</th><th>District</th><th>Count</th><th>Status</th></tr></thead>
+                        <tbody id="statsTbody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ===================== CHATBOT UI ===================== -->
+<button id="chatbotToggle" title="Open Chatbot">
+    <span class="pulse"></span>🤖
+</button>
+
+<div id="chatbotWindow">
+    <div class="chat-header">
+        <div class="chat-header-left">
+            <div class="chat-avatar">🎓</div>
+            <div>
+                <div class="chat-title">College Hub AI</div>
+                <div class="chat-status"><span class="dot"></span>Online</div>
+            </div>
+        </div>
+        <div class="chat-controls">
+            <button class="chat-ctrl-btn" id="stopSpeakBtn" title="Stop speaking">🔇</button>
+            <button class="chat-ctrl-btn" id="closeChatBtn" title="Close">✕</button>
+        </div>
+    </div>
+
+    <div class="chat-messages" id="chatMessages">
+        <div id="speakingBar">
+            <div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div>
+        </div>
+        <div class="typing-indicator" id="typingIndicator">
+            <div class="typing-dot"></div><div class="typing-dot"></div><div class="typing-dot"></div>
+        </div>
+    </div>
+
+    <div class="quick-replies" id="quickReplies">
+        <button class="qr-btn" data-msg="List all districts">📍 Districts</button>
+        <button class="qr-btn" data-msg="Show Chennai colleges">🏫 Chennai</button>
+        <button class="qr-btn" data-msg="Show Erode colleges">🏫 Erode</button>
+        <button class="qr-btn" data-msg="How many colleges total?">📊 Stats</button>
+        <button class="qr-btn" data-msg="Engineering colleges in Coimbatore">⚙️ Engineering</button>
+        <button class="qr-btn" data-msg="Medical colleges in Tamil Nadu">🏥 Medical</button>
+    </div>
+
+    <div class="chat-input-area">
+        <div class="chat-input-row">
+            <input id="chatInput" placeholder="Ask about any college…" autocomplete="off">
+            <button class="voice-btn" id="voiceBtn" title="Voice input">🎤</button>
+            <button class="send-btn" id="sendBtn">➤</button>
+        </div>
+        <div class="voice-indicator" id="voiceIndicator"></div>
+    </div>
+</div>
+
+<script>
+/* ========================================================
+   COLLEGE DATA
+   ======================================================== */
+const collegeData = {
+    'Chennai': [
+        { name:'Anna University',                           url:'https://www.annauniv.edu',           type:'university'  },
+        { name:'Madras Christian College',                  url:'https://www.mcc.edu.in',             type:'arts'        },
+        { name:'Loyola College',                            url:'https://www.loyolacollege.edu',      type:'arts'        },
+        { name:'Stella Maris College',                      url:'https://stellamariscollege.edu.in',  type:'arts'        },
+        { name:'Presidency College Chennai',                url:'https://presidencychennai.ac.in',    type:'arts'        },
+        { name:'Sri Venkateswara College of Engineering',   url:'https://www.svce.ac.in',             type:'engineering' },
+        { name:'SRM Institute of Science and Technology',   url:'https://www.srmist.edu.in',          type:'engineering' },
+        { name:'Ethiraj College for Women',                 url:'https://www.ethirajcollege.edu.in',  type:'arts'        },
+        { name:'Vels Institute of Science Technology & Advanced Studies', url:'https://velsuniv.ac.in', type:'university' },
+        { name:'Hindustan Institute of Technology and Science', url:'https://hindustanuniv.ac.in',    type:'engineering' }
+    ],
+    'Coimbatore': [
+        { name:'PSG College of Technology',                 url:'https://www.psgtech.edu',            type:'engineering' },
+        { name:'Coimbatore Institute of Technology',        url:'https://www.cit.edu.in',             type:'engineering' },
+        { name:'Amrita Vishwa Vidyapeetham',                url:'https://www.amrita.edu',             type:'university'  },
+        { name:'Karunya Institute of Technology and Sciences', url:'https://www.karunya.edu',         type:'engineering' },
+        { name:'Kumaraguru College of Technology',          url:'https://www.kct.ac.in',              type:'engineering' },
+        { name:'PSG College of Arts and Science',           url:'https://www.psgcas.ac.in',           type:'arts'        },
+        { name:'Bharathiar University',                     url:'https://www.b-u.ac.in',              type:'university'  },
+        { name:'Sri Ramakrishna Engineering College',       url:'https://www.srec.ac.in',             type:'engineering' },
+        { name:'Park College of Engineering and Technology',url:'https://www.parkcollegecoimbatore.ac.in', type:'engineering' },
+        { name:'SNS College of Technology',                 url:'https://www.snsce.ac.in',            type:'engineering' }
+    ],
+    'Erode': [
+        { name:'Erode Sengunthar Engineering College',      url:'https://www.esec.ac.in',             type:'engineering' },
+        { name:'Kongu Engineering College',                 url:'https://www.kongu.edu',              type:'engineering' },
+        { name:'Bannari Amman Institute of Technology',     url:'https://www.bitsathy.ac.in',         type:'engineering' },
+        { name:'Vellalar College for Women',                url:'https://vellalarcollegeforwomen.com', type:'arts'        },
+        { name:'Nandha Engineering College',                url:'https://www.nandhaengg.org',         type:'engineering' },
+        { name:'Gobi Arts and Science College',             url:'https://www.gobiartscollege.ac.in',  type:'arts'        },
+        { name:'J.K.K. Nataraja College of Arts and Science', url:'https://www.jkkn.ac.in',          type:'arts'        },
+        { name:'Perundurai Medical College',                url:'https://www.perunduramch.in',        type:'medical'     },
+        { name:'Chikkanna Government Arts College',         url:'https://cgacerode.ac.in',            type:'arts'        },
+        { name:'Hindusthan College of Engineering & Technology', url:'https://www.hicet.ac.in',       type:'engineering' },
+        { name:'Erode Arts and Science College',            url:'https://erodeartscollege.ac.in',     type:'arts'        },
+        { name:'K.S. Rangasamy College of Technology',      url:'https://www.ksrct.ac.in',            type:'engineering' },
+        { name:'K.S. Rangasamy College of Arts and Science',url:'https://www.ksrcas.edu.in',          type:'arts'        },
+        { name:'Selvam College of Technology',              url:'https://www.selvamtech.edu.in',      type:'engineering' },
+        { name:'Surya Engineering College',                 url:'https://www.suryaengg.ac.in',        type:'engineering' },
+        { name:'Erode Builder Educational Trust Institutions',url:'https://www.ebet.org.in',          type:'engineering' },
+        { name:'Dhirajlal Gandhi College of Technology',    url:'https://www.dgct.ac.in',             type:'engineering' },
+        { name:'Sri Venkateshwara College of Engineering',  url:'https://www.svceerode.ac.in',        type:'engineering' },
+        { name:'RVS College of Arts and Science',           url:'https://www.rvscas.ac.in',           type:'arts'        },
+        { name:'Nandha College of Pharmacy',               url:'https://www.nandhapharmacy.org',     type:'medical'     },
+        { name:'PRIST University Erode Campus',             url:'https://www.prist.ac.in',            type:'university'  },
+        { name:'Sun Arts and Science College',              url:'https://sunartscollege.ac.in',       type:'arts'        },
+        { name:'Erode Sengunthar Polytechnic College',      url:'https://erodepoly.ac.in',            type:'engineering' },
+        { name:'AVS College of Arts and Science Erode',     url:'https://avscasero.ac.in',            type:'arts'        },
+        { name:'Akshaya College of Engineering and Technology', url:'https://www.akshaya.edu.in',     type:'engineering' }
+    ],
+    'Madurai': [
+        { name:'Madurai Kamaraj University',                url:'https://www.mkuniversity.ac.in',     type:'university'  },
+        { name:'Thiagarajar College of Engineering',        url:'https://www.tce.edu',                type:'engineering' },
+        { name:'American College Madurai',                  url:'https://www.americancollege.edu.in', type:'arts'        },
+        { name:'Lady Doak College',                         url:'https://ladydoakcollege.edu.in',     type:'arts'        },
+        { name:'Velammal College of Engineering and Technology', url:'https://www.velammalcet.ac.in', type:'engineering' },
+        { name:'Madura College',                            url:'https://www.maduracollege.edu.in',   type:'arts'        },
+        { name:'Fatima College',                            url:'https://www.fatimacollege.net',      type:'arts'        },
+        { name:'The New College Madurai',                   url:'https://www.thenewcollege.edu.in',   type:'arts'        },
+        { name:'Sourashtra College',                        url:'https://www.sourashtra.org',         type:'arts'        },
+        { name:'P.M.T. College',                            url:'https://www.pmtcollege.org',         type:'arts'        }
+    ],
+    'Nilgiris': [
+        { name:'Government Arts College Ooty',              url:'https://gacooty.ac.in',              type:'arts'        },
+        { name:'Nilgiris Arts and Science College',         url:'https://nilgiriscollege.org',        type:'arts'        },
+        { name:'CSI College of Engineering Ketti',          url:'https://www.csicollegeofengg.org',   type:'engineering' },
+        { name:'St. Josephs College Coonoor',               url:'https://stjosephscoonoor.ac.in',     type:'arts'        },
+        { name:'Bishop Chulaparambil Memorial College',     url:'https://www.bcmcollege.ac.in',       type:'arts'        },
+        { name:'Govt. College of Engineering Nilgiris',     url:'https://gcetnilgiris.ac.in',         type:'engineering' },
+        { name:'Little Flower Matriculation School',        url:'https://littleflowernilgiris.ac.in', type:'arts'        },
+        { name:'Holy Cross College Nilgiris',               url:'https://holycrossnilgiris.ac.in',    type:'arts'        },
+        { name:'S.S.S. Jain College Nilgiris',              url:'https://sssjaincollege.ac.in',       type:'arts'        },
+        { name:'Loyola College of Arts and Science Nilgiris', url:'https://loyolanilgiris.ac.in',     type:'arts'        }
+    ],
+    'Salem': [
+        { name:'Periyar University',                        url:'https://www.periyaruniversity.ac.in',type:'university'  },
+        { name:'Sona College of Technology',                url:'https://www.sonatech.ac.in',         type:'engineering' },
+        { name:'Government College of Engineering Salem',   url:'https://www.gcesalem.edu.in',        type:'engineering' },
+        { name:'SASTRA Deemed University',                  url:'https://www.sastra.edu',             type:'university'  },
+        { name:'AVS College of Technology Salem',           url:'https://www.avscet.ac.in',           type:'engineering' },
+        { name:'Vinayaka Missions KVEC',                    url:'https://www.vmkvec.edu.in',          type:'engineering' },
+        { name:'Salem College',                             url:'https://www.salemcollege.ac.in',     type:'arts'        },
+        { name:'Paavai Engineering College',                url:'https://www.paavai.edu.in',          type:'engineering' },
+        { name:'Muthayammal Engineering College',           url:'https://www.mec.edu.in',             type:'engineering' },
+        { name:'K. Ramakrishnan College of Engineering',    url:'https://krcesalem.ac.in',            type:'engineering' }
+    ],
+    'Tiruchirappalli': [
+        { name:'National Institute of Technology Trichy',   url:'https://www.nitt.edu',               type:'engineering' },
+        { name:'Bharathidasan University',                  url:'https://www.bdu.ac.in',              type:'university'  },
+        { name:'St. Josephs College Trichy',                url:'https://www.stjosephs.ac.in',        type:'arts'        },
+        { name:'Bishop Heber College',                      url:'https://www.bhc.edu.in',             type:'arts'        },
+        { name:'Jamal Mohamed College',                     url:'https://www.jmc.edu',                type:'arts'        },
+        { name:'K. Ramakrishnan College of Engineering',    url:'https://www.krce.ac.in',             type:'engineering' },
+        { name:'Holy Cross College Trichy',                 url:'https://www.holycrosstrichy.edu.in', type:'arts'        },
+        { name:'Urumu Dhanalakshmi College',                url:'https://www.udcollege.edu.in',       type:'arts'        },
+        { name:'Seethalakshmi Ramaswami College',           url:'https://www.srcollege.ac.in',        type:'arts'        },
+        { name:'Anna University Regional Campus Trichy',    url:'https://www.autrichy.ac.in',         type:'university'  }
+    ],
+    'Tiruppur': [
+        { name:'Kumaraguru College of Liberal Arts and Science', url:'https://www.kclastirupur.ac.in', type:'arts'       },
+        { name:'NIFT Tea College of Knitwear Fashion',       url:'https://www.nifttea.ac.in',          type:'arts'       },
+        { name:'AVS College of Arts and Science Tiruppur',   url:'https://www.avscas.edu.in',          type:'arts'       },
+        { name:'Kongunadu Arts and Science College',         url:'https://www.kasc.edu.in',            type:'arts'       },
+        { name:'Dr. N.G.P. Arts and Science College',        url:'https://www.drngpasc.ac.in',         type:'arts'       },
+        { name:'Hindusthan College of Arts and Science',     url:'https://hindusthancollegecoimbatore.com', type:'arts'  },
+        { name:'CMS College of Science and Commerce',        url:'https://www.cmseducation.org',       type:'arts'       },
+        { name:'SNS College of Engineering Tiruppur',        url:'https://www.snsce.ac.in',            type:'engineering'},
+        { name:'Karpagam Academy of Higher Education',       url:'https://www.kahedu.edu.in',          type:'university' },
+        { name:'PPG Institute of Technology',                url:'https://www.ppgit.ac.in',            type:'engineering'}
+    ]
+};
+
+/* Initialize localStorage */
+localStorage.setItem('colleges', JSON.stringify(collegeData));
+if (!localStorage.getItem('users')) {
+    localStorage.setItem('users', JSON.stringify([
+        { id:1, name:'Admin User',   username:'admin',   email:'admin@collegehub.com',   password:'admin123',   role:'admin'   },
+        { id:2, name:'Demo Student', username:'student', email:'student@collegehub.com', password:'student123', role:'student' }
+    ]));
+}
+if (!localStorage.getItem('favorites'))        localStorage.setItem('favorites',        JSON.stringify([]));
+if (!localStorage.getItem('visitedDistricts')) localStorage.setItem('visitedDistricts', JSON.stringify([]));
+
+const districts = Object.keys(collegeData).sort();
+let curUser = null, curDist = null, isLogin = true;
+
+/* ===================== PASSWORD TOGGLE ===================== */
+function togglePassword(inputId) {
+    const input = document.getElementById(inputId);
+    const btn = input.nextElementSibling;
+    if (input.type === 'password') {
+        input.type = 'text';
+        btn.textContent = '🙈';
+    } else {
+        input.type = 'password';
+        btn.textContent = '👁️';
+    }
+}
+
+/* ===================== PAGE HELPERS ===================== */
+function showPage(id) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+}
+
+/* ===================== LOGIN/SIGNUP TOGGLE ===================== */
+document.getElementById('toggleLink').addEventListener('click', e => {
+    e.preventDefault();
+    isLogin = !isLogin;
+    document.getElementById('loginForm').style.display = isLogin ? 'block' : 'none';
+    document.getElementById('signupForm').style.display = isLogin ? 'none' : 'block';
+    document.getElementById('formTitle').textContent = isLogin ? 'Welcome Back' : 'Create Account';
+    document.getElementById('formSubtitle').textContent = isLogin ? 'Sign in to continue your journey' : 'Join College Hub today';
+    document.getElementById('toggleLink').textContent = isLogin ? "Don't have an account? Sign up" : "Already have an account? Sign in";
+    document.getElementById('loginErr').style.display = 'none';
+    document.getElementById('loginOk').style.display = 'none';
+});
+
+/* ===================== LOGIN FORM ===================== */
+document.getElementById('loginForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const u = document.getElementById('lgUser').value.trim();
+    const p = document.getElementById('lgPass').value;
+    const users = JSON.parse(localStorage.getItem('users'));
+    const user = users.find(x => x.username === u && x.password === p);
+    
+    if (user) {
+        curUser = user;
+        localStorage.setItem('currentUser', JSON.stringify(user));
+        launchDash(user);
+    } else {
+        showMsg('loginErr', '❌ Invalid username or password');
+    }
+});
+
+/* ===================== SIGNUP FORM ===================== */
+document.getElementById('signupForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const n = document.getElementById('suName').value.trim();
+    const u = document.getElementById('suUser').value.trim();
+    const em = document.getElementById('suEmail').value.trim();
+    const p = document.getElementById('suPass').value;
+    const p2 = document.getElementById('suPass2').value;
+    
+    if (p !== p2) {
+        showMsg('loginErr', '❌ Passwords do not match');
+        return;
+    }
+    if (p.length < 6) {
+        showMsg('loginErr', '❌ Password must be at least 6 characters');
+        return;
+    }
+    
+    const users = JSON.parse(localStorage.getItem('users'));
+    if (users.find(x => x.username === u)) {
+        showMsg('loginErr', '❌ Username already exists');
+        return;
+    }
+    if (users.find(x => x.email === em)) {
+        showMsg('loginErr', '❌ Email already registered');
+        return;
+    }
+    
+    users.push({ id: users.length + 1, name: n, username: u, email: em, password: p, role: 'student' });
+    localStorage.setItem('users', JSON.stringify(users));
+    showMsg('loginOk', '✅ Account created successfully! Please sign in.');
+    
+    setTimeout(() => {
+        document.getElementById('loginForm').style.display = 'block';
+        document.getElementById('signupForm').style.display = 'none';
+        document.getElementById('formTitle').textContent = 'Welcome Back';
+        document.getElementById('formSubtitle').textContent = 'Sign in to continue your journey';
+        document.getElementById('toggleLink').textContent = "Don't have an account? Sign up";
+        isLogin = true;
+    }, 2000);
+});
+
+/* ===================== LAUNCH DASHBOARD ===================== */
+function launchDash(user) {
+    document.getElementById('userName').textContent = user.name;
+    document.getElementById('userRole').textContent = user.role.charAt(0).toUpperCase() + user.role.slice(1);
+    document.getElementById('userAvatar').textContent = user.name.charAt(0).toUpperCase();
+    showPage('dashPage');
+    initDash();
+}
+
+function initDash() {
+    loadDists();
+    updateStats();
+    document.getElementById('distSearch').addEventListener('input', e => {
+        const s = e.target.value.toLowerCase();
+        document.querySelectorAll('.dist-item-wrapper').forEach(wrap => {
+            const distName = wrap.querySelector('.dist-item span').textContent.toLowerCase();
+            wrap.style.display = distName.includes(s) ? 'block' : 'none';
+        });
+    });
+}
+
+/* ===================== LOAD DISTRICTS WITH COLLAPSIBLE COLLEGE LISTS ===================== */
+function loadDists() {
+    const list = document.getElementById('distList');
+    const cols = JSON.parse(localStorage.getItem('colleges'));
+    list.innerHTML = '';
+    
+    districts.forEach(d => {
+        const cnt = (cols[d] || []).length;
+        const colleges = cols[d] || [];
+        
+        // Create wrapper
+        const wrapper = document.createElement('div');
+        wrapper.className = 'dist-item-wrapper';
+        
+        // Create district header
+        const distItem = document.createElement('div');
+        distItem.className = 'dist-item';
+        distItem.innerHTML = `
+            <div class="dist-header">
+                <span>${d}</span>
+                <div style="display:flex;align-items:center;gap:8px;">
+                    <span class="dist-count">${cnt}</span>
+                    <span class="dist-arrow">▼</span>
+                </div>
+            </div>
+        `;
+        
+        // Create college list (initially hidden)
+        const collegeList = document.createElement('div');
+        collegeList.className = 'college-list';
+        
+        colleges.forEach(college => {
+            const collegeItem = document.createElement('div');
+            collegeItem.className = 'college-item';
+            collegeItem.textContent = college.name;
+            collegeItem.addEventListener('click', (e) => {
+                e.stopPropagation();
+                selectSpecificCollege(d, college);
+            });
+            collegeList.appendChild(collegeItem);
+        });
+        
+        // Toggle functionality
+        distItem.addEventListener('click', () => {
+            // Close all other districts
+            document.querySelectorAll('.dist-item').forEach(item => {
+                if (item !== distItem) {
+                    item.classList.remove('expanded', 'active');
+                }
+            });
+            document.querySelectorAll('.college-list').forEach(list => {
+                if (list !== collegeList) {
+                    list.classList.remove('expanded');
+                }
+            });
+            
+            // Toggle current district
+            const isExpanded = distItem.classList.contains('expanded');
+            if (isExpanded) {
+                distItem.classList.remove('expanded');
+                collegeList.classList.remove('expanded');
+            } else {
+                distItem.classList.add('expanded', 'active');
+                collegeList.classList.add('expanded');
+                selectDist(d);
+            }
+        });
+        
+        wrapper.appendChild(distItem);
+        wrapper.appendChild(collegeList);
+        list.appendChild(wrapper);
+    });
+}
+
+/* ===================== SELECT DISTRICT ===================== */
+function selectDist(d) {
+    curDist = d;
+    const vis = JSON.parse(localStorage.getItem('visitedDistricts'));
+    if (!vis.includes(d)) {
+        vis.push(d);
+        localStorage.setItem('visitedDistricts', JSON.stringify(vis));
+        updateStats();
+    }
+    
+    loadColleges(d);
+}
+
+/* ===================== SELECT SPECIFIC COLLEGE ===================== */
+function selectSpecificCollege(district, college) {
+    curDist = district;
+    const vis = JSON.parse(localStorage.getItem('visitedDistricts'));
+    if (!vis.includes(district)) {
+        vis.push(district);
+        localStorage.setItem('visitedDistricts', JSON.stringify(vis));
+        updateStats();
+    }
+    
+    // Show only the selected college
+    loadSingleCollege(district, college);
+}
+
+/* ===================== LOAD SINGLE COLLEGE ===================== */
+function loadSingleCollege(district, college) {
+    const grid = document.getElementById('collGrid');
+    const favs = JSON.parse(localStorage.getItem('favorites'));
+    
+    document.getElementById('selDistName').textContent = `${college.name}`;
+    document.getElementById('collCount').textContent = `${district} District`;
+    document.getElementById('exportBtn').style.display = 'inline-flex';
+    document.getElementById('clearBtn').style.display = 'inline-flex';
+    
+    grid.innerHTML = '';
+    
+    const fav = favs.some(f => f.name === college.name && f.district === district);
+    const cols = JSON.parse(localStorage.getItem('colleges'));
+    const distColleges = cols[district] || [];
+    const collegeIndex = distColleges.findIndex(c => c.name === college.name);
+    
+    const card = document.createElement('div');
+    card.className = 'college-card';
+    card.innerHTML = `
+        <div class="card-hdr">
+            <h3>${college.name}</h3>
+            <button class="fav-btn" onclick="toggleFav('${district}',${collegeIndex})">${fav ? '❤️' : '🤍'}</button>
+        </div>
+        <span class="badge ${college.type || 'arts'}">${(college.type || 'arts').toUpperCase()}</span>
+        <br>
+        <a href="${college.url}" target="_blank" rel="noopener noreferrer" class="college-link">
+            🌐 Visit Official Website →
+        </a>
+    `;
+    grid.appendChild(card);
+}
+
+/* ===================== LOAD COLLEGES ===================== */
+function loadColleges(d) {
+    const grid = document.getElementById('collGrid');
+    const cols = JSON.parse(localStorage.getItem('colleges'));
+    const dc = cols[d] || [];
+    const favs = JSON.parse(localStorage.getItem('favorites'));
+    
+    document.getElementById('selDistName').textContent = d;
+    document.getElementById('collCount').textContent = `${dc.length} colleges found`;
+    document.getElementById('exportBtn').style.display = dc.length ? 'inline-flex' : 'none';
+    document.getElementById('clearBtn').style.display = dc.length ? 'inline-flex' : 'none';
+    
+    grid.innerHTML = '';
+    
+    if (!dc.length) {
+        grid.innerHTML = `<div class="empty">
+            <div class="empty-icon">📚</div>
+            <h3>No Colleges Found</h3>
+            <p>No colleges listed yet for this district</p>
+        </div>`;
+        return;
+    }
+    
+    dc.forEach((c, i) => {
+        const fav = favs.some(f => f.name === c.name && f.district === d);
+        const card = document.createElement('div');
+        card.className = 'college-card';
+        card.innerHTML = `
+            <div class="card-hdr">
+                <h3>${c.name}</h3>
+                <button class="fav-btn" onclick="toggleFav('${d}',${i})">${fav ? '❤️' : '🤍'}</button>
+            </div>
+            <span class="badge ${c.type || 'arts'}">${(c.type || 'arts').toUpperCase()}</span>
+            <br>
+            <a href="${c.url}" target="_blank" rel="noopener noreferrer" class="college-link">
+                🌐 Visit Official Website →
+            </a>
+        `;
+        grid.appendChild(card);
+    });
+}
+
+/* ===================== CLEAR RESULTS ===================== */
+document.getElementById('clearBtn').addEventListener('click', () => {
+    curDist = null;
+    
+    // Close all expanded districts
+    document.querySelectorAll('.dist-item').forEach(it => {
+        it.classList.remove('active', 'expanded');
+    });
+    document.querySelectorAll('.college-list').forEach(list => {
+        list.classList.remove('expanded');
+    });
+    
+    document.getElementById('selDistName').textContent = 'Select a District';
+    document.getElementById('collCount').textContent = 'Choose a district to view colleges';
+    document.getElementById('collGrid').innerHTML = `
+        <div class="empty">
+            <div class="empty-icon">🎓</div>
+            <h3>No District Selected</h3>
+            <p>Select a district from the sidebar to view colleges</p>
+        </div>
+    `;
+    document.getElementById('exportBtn').style.display = 'none';
+    document.getElementById('clearBtn').style.display = 'none';
+});
+
+/* ===================== TOGGLE FAVORITE ===================== */
+function toggleFav(d, i) {
+    const cols = JSON.parse(localStorage.getItem('colleges'));
+    const favs = JSON.parse(localStorage.getItem('favorites'));
+    const c = cols[d][i];
+    const idx = favs.findIndex(f => f.name === c.name && f.district === d);
+    
+    if (idx > -1) {
+        favs.splice(idx, 1);
+    } else {
+        favs.push({ ...c, district: d });
+    }
+    
+    localStorage.setItem('favorites', JSON.stringify(favs));
+    loadColleges(d);
+    updateStats();
+}
+
+/* ===================== UPDATE STATS ===================== */
+function updateStats() {
+    const cols = JSON.parse(localStorage.getItem('colleges'));
+    const favs = JSON.parse(localStorage.getItem('favorites'));
+    const vis = JSON.parse(localStorage.getItem('visitedDistricts'));
+    
+    let tot = 0;
+    Object.values(cols).forEach(a => tot += a.length);
+    
+    document.getElementById('statDist').textContent = districts.length;
+    document.getElementById('statColl').textContent = tot;
+    document.getElementById('statFav').textContent = favs.length;
+    document.getElementById('statVis').textContent = vis.length;
+}
+
+/* ===================== FAVORITES ===================== */
+document.getElementById('favBtn').addEventListener('click', () => {
+    const favs = JSON.parse(localStorage.getItem('favorites'));
+    const grid = document.getElementById('collGrid');
+    
+    document.getElementById('selDistName').textContent = '⭐ My Favourites';
+    document.getElementById('collCount').textContent = `${favs.length} favourite colleges`;
+    document.getElementById('exportBtn').style.display = favs.length ? 'inline-flex' : 'none';
+    document.getElementById('clearBtn').style.display = favs.length ? 'inline-flex' : 'none';
+    
+    document.querySelectorAll('.dist-item').forEach(it => {
+        it.classList.remove('active', 'expanded');
+    });
+    document.querySelectorAll('.college-list').forEach(list => {
+        list.classList.remove('expanded');
+    });
+    curDist = null;
+    
+    grid.innerHTML = '';
+    
+    if (!favs.length) {
+        grid.innerHTML = `<div class="empty">
+            <div class="empty-icon">⭐</div>
+            <h3>No Favourites Yet</h3>
+            <p>Click the ❤️ icon on any college card to add to favourites</p>
+        </div>`;
+        return;
+    }
+    
+    favs.forEach(c => {
+        const card = document.createElement('div');
+        card.className = 'college-card';
+        card.innerHTML = `
+            <div class="card-hdr"><h3>${c.name}</h3></div>
+            <span class="badge ${c.type || 'arts'}">${(c.type || 'arts').toUpperCase()}</span>
+            <p style="font-size:13px;color:var(--muted);margin:8px 0">📍 ${c.district}</p>
+            <a href="${c.url}" target="_blank" rel="noopener noreferrer" class="college-link">
+                🌐 Visit Official Website →
+            </a>
+        `;
+        grid.appendChild(card);
+    });
+});
+
+/* ===================== EXPORT ===================== */
+document.getElementById('exportBtn').addEventListener('click', () => {
+    const d = curDist;
+    const cols = JSON.parse(localStorage.getItem('colleges'));
+    const dc = d ? (cols[d] || []) : JSON.parse(localStorage.getItem('favorites'));
+    
+    let csv = "College Name,Website,Type,District\n";
+    dc.forEach(c => {
+        csv += `"${c.name}","${c.url}","${c.type || 'N/A'}","${c.district || d}"\n`;
+    });
+    
+    const blob = new Blob([csv], { type: 'text/csv' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `${d || 'Favourites'}_Colleges.csv`;
+    a.click();
+    URL.revokeObjectURL(url);
+});
+
+/* ===================== LOGOUT ===================== */
+document.getElementById('logoutBtn').addEventListener('click', () => {
+    curUser = null;
+    localStorage.removeItem('currentUser');
+    document.getElementById('loginForm').reset();
+    showPage('loginPage');
+});
+
+/* ===================== ADMIN ACCESS ===================== */
+document.getElementById('adminLink').addEventListener('click', e => {
+    e.preventDefault();
+    showPage('adminPage');
+    initAdmin();
+});
+
+document.getElementById('adminBack').addEventListener('click', () => showPage('loginPage'));
+
+/* ===================== ADMIN PANEL ===================== */
+document.querySelectorAll('.tab-btn').forEach(b => b.addEventListener('click', function() {
+    document.querySelectorAll('.tab-btn').forEach(x => x.classList.remove('active'));
+    this.classList.add('active');
+    document.querySelectorAll('.admin-sec').forEach(x => x.classList.remove('active'));
+    document.getElementById(this.dataset.tab + 'Tab').classList.add('active');
+    if (this.dataset.tab === 'stats') loadAdminStats();
+}));
+
+function initAdmin() {
+    loadUsersTable();
+    loadCollsTable();
+    populateDistDDs();
+    loadAdminStats();
+}
+
+function loadAdminStats() {
+    const users = JSON.parse(localStorage.getItem('users'));
+    const cols = JSON.parse(localStorage.getItem('colleges'));
+    let tot = 0;
+    Object.values(cols).forEach(a => tot += a.length);
+    
+    document.getElementById('aUsers').textContent = users.length;
+    document.getElementById('aDists').textContent = districts.length;
+    document.getElementById('aColls').textContent = tot;
+    document.getElementById('aAvg').textContent = Math.round(tot / districts.length);
+    
+    const tb = document.getElementById('statsTbody');
+    tb.innerHTML = '';
+    districts.forEach((d, i) => {
+        const cnt = (cols[d] || []).length;
+        const st = cnt >= 20 ? '🏆 Comprehensive' : cnt >= 10 ? '✅ Complete' : cnt > 0 ? `⚠️ ${cnt}` : '❌ Empty';
+        tb.innerHTML += `<tr><td>${i + 1}</td><td>${d}</td><td><strong>${cnt}</strong></td><td>${st}</td></tr>`;
+    });
+}
+
+document.getElementById('createUserForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const users = JSON.parse(localStorage.getItem('users'));
+    const n = document.getElementById('nuName').value;
+    const u = document.getElementById('nuUser').value;
+    const em = document.getElementById('nuEmail').value;
+    const p = document.getElementById('nuPass').value;
+    const r = document.getElementById('nuRole').value;
+    
+    if (users.find(x => x.username === u)) {
+        showMsg('uErr', 'Username exists');
+        return;
+    }
+    if (users.find(x => x.email === em)) {
+        showMsg('uErr', 'Email exists');
+        return;
+    }
+    
+    users.push({ id: users.length + 1, name: n, username: u, email: em, password: p, role: r });
+    localStorage.setItem('users', JSON.stringify(users));
+    showMsg('uOk', 'User created successfully');
+    e.target.reset();
+    loadUsersTable();
+    loadAdminStats();
+});
+
+function loadUsersTable() {
+    const users = JSON.parse(localStorage.getItem('users'));
+    const tb = document.getElementById('usersTbody');
+    tb.innerHTML = '';
+    users.forEach(u => {
+        tb.innerHTML += `<tr>
+            <td>${u.name}</td>
+            <td>${u.username}</td>
+            <td>${u.email || 'N/A'}</td>
+            <td>${u.role}</td>
+            <td><button class="act-btn del" onclick="delUser(${u.id})">Delete</button></td>
+        </tr>`;
+    });
+}
+
+function delUser(id) {
+    if (confirm('Delete this user?')) {
+        let us = JSON.parse(localStorage.getItem('users'));
+        us = us.filter(u => u.id !== id);
+        localStorage.setItem('users', JSON.stringify(us));
+        loadUsersTable();
+        loadAdminStats();
+        showMsg('uOk', 'User deleted');
+    }
+}
+
+function populateDistDDs() {
+    ['ncDist', 'filterDist'].forEach(id => {
+        const s = document.getElementById(id);
+        districts.forEach(d => {
+            const o = document.createElement('option');
+            o.value = d;
+            o.textContent = d;
+            s.appendChild(o);
+        });
+    });
+}
+
+document.getElementById('addCollForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const cols = JSON.parse(localStorage.getItem('colleges'));
+    const d = document.getElementById('ncDist').value;
+    const n = document.getElementById('ncName').value;
+    const u = document.getElementById('ncUrl').value;
+    
+    if (!cols[d]) cols[d] = [];
+    cols[d].push({ name: n, url: u, type: 'arts' });
+    localStorage.setItem('colleges', JSON.stringify(cols));
+    showMsg('cOk', 'College added successfully');
+    e.target.reset();
+    loadCollsTable();
+    loadAdminStats();
+});
+
+function loadCollsTable(fd = '') {
+    const cols = JSON.parse(localStorage.getItem('colleges'));
+    const tb = document.getElementById('collTbody');
+    tb.innerHTML = '';
+    Object.keys(cols).sort().forEach(d => {
+        if (fd && d !== fd) return;
+        cols[d].forEach((c, i) => {
+            tb.innerHTML += `<tr>
+                <td>${d}</td>
+                <td>${c.name}</td>
+                <td><a href="${c.url}" target="_blank">${c.url}</a></td>
+                <td><button class="act-btn del" onclick="delColl('${d}',${i})">Delete</button></td>
+            </tr>`;
+        });
+    });
+}
+
+document.getElementById('filterDist').addEventListener('change', e => loadCollsTable(e.target.value));
+
+function delColl(d, i) {
+    if (confirm('Delete this college?')) {
+        const cols = JSON.parse(localStorage.getItem('colleges'));
+        cols[d].splice(i, 1);
+        localStorage.setItem('colleges', JSON.stringify(cols));
+        loadCollsTable();
+        loadAdminStats();
+        showMsg('cOk', 'College deleted');
+    }
+}
+
+function showMsg(id, msg) {
+    const el = document.getElementById(id);
+    el.textContent = msg;
+    el.style.display = 'block';
+    setTimeout(() => el.style.display = 'none', 4000);
+}
+
+window.addEventListener('load', () => {
+    const s = localStorage.getItem('currentUser');
+    if (s) {
+        curUser = JSON.parse(s);
+        launchDash(curUser);
+    }
+});
+
+/* ====================================================
+   ENHANCED CHATBOT ENGINE
+   ==================================================== */
+const BOT_KNOWLEDGE = {
+    districts: districts,
+    colleges: collegeData,
+    getAllColleges() {
+        const all = [];
+        Object.entries(collegeData).forEach(([d, cs]) => cs.forEach(c => all.push({ ...c, district: d })));
+        return all;
+    },
+    byType(t) {
+        return this.getAllColleges().filter(c => c.type === t);
+    },
+    byDistrict(d) {
+        return collegeData[d] || [];
+    },
+    findDistrict(q) {
+        return districts.find(d => d.toLowerCase() === q.toLowerCase() || d.toLowerCase().includes(q.toLowerCase()));
+    }
+};
+
+let lastSearchResults = null; // Store last search results for "more options"
+
+function getBotReply(q) {
+    const msg = q.toLowerCase().trim();
+    const all = BOT_KNOWLEDGE.getAllColleges();
+    let totalCount = 0;
+    Object.values(collegeData).forEach(a => totalCount += a.length);
+
+    /* Greetings */
+    if (/^(hi|hello|hey|helo|howdy|namaste|vanakkam)/.test(msg))
+        return `👋 Hello! I'm the College Hub AI assistant. I can help you with:\n\n• 📍 College listings by district\n• 🔎 Search specific colleges\n• 📊 Statistics & counts\n• 🏷️ Colleges by type\n\nHow can I help you today?`;
+
+    /* Total count */
+    if (/(how many|total|count).*(college|institution)/i.test(msg) || /college.*count|total college/i.test(msg)) {
+        lastSearchResults = null;
+        return `📊 We have **${totalCount} colleges** across **${districts.length} districts**:\n\n${districts.map(d => `• ${d}: ${(collegeData[d] || []).length} colleges`).join('\n')}`;
+    }
+
+    /* List districts */
+    if (/district|list.*district|all district/i.test(msg) && !/college/i.test(msg)) {
+        lastSearchResults = null;
+        return `📍 **8 Districts in College Hub:**\n\n${districts.map((d, i) => `${i + 1}. ${d} (${(collegeData[d] || []).length} colleges)`).join('\n')}`;
+    }
+
+    /* Engineering colleges */
+    if (/engineering.*college|college.*engineer/i.test(msg)) {
+        const distQ = districts.find(d => msg.includes(d.toLowerCase()));
+        const engs = distQ ? BOT_KNOWLEDGE.byType('engineering').filter(c => c.district === distQ) : BOT_KNOWLEDGE.byType('engineering');
+        const title = distQ ? `Engineering colleges in ${distQ}` : 'Engineering colleges (all districts)';
+        lastSearchResults = engs;
+        
+        const preview = engs.slice(0, 8);
+        let reply = `⚙️ **${title}** (${engs.length} total):\n\n${preview.map(c => `• ${c.name} — ${c.district}`).join('\n')}`;
+        
+        if (engs.length > 8) {
+            reply += `\n\n_Showing 8 of ${engs.length} results_`;
+        }
+        return reply;
+    }
+
+    /* Medical colleges */
+    if (/medical|medicine|pharmacy|mbbs/i.test(msg)) {
+        const meds = BOT_KNOWLEDGE.byType('medical');
+        lastSearchResults = meds;
+        return `🏥 **Medical / Pharmacy colleges** (${meds.length}):\n\n${meds.map(c => `• ${c.name} — ${c.district}`).join('\n')}`;
+    }
+
+    /* Arts colleges */
+    if (/arts.*college|college.*arts|arts and science/i.test(msg)) {
+        const distQ = districts.find(d => msg.includes(d.toLowerCase()));
+        const arts = distQ ? BOT_KNOWLEDGE.byType('arts').filter(c => c.district === distQ) : BOT_KNOWLEDGE.byType('arts');
+        const title = distQ ? `Arts colleges in ${distQ}` : 'Arts & Science colleges';
+        lastSearchResults = arts;
+        
+        const preview = arts.slice(0, 8);
+        let reply = `🎨 **${title}** (${arts.length} total):\n\n${preview.map(c => `• ${c.name}`).join('\n')}`;
+        
+        if (arts.length > 8) {
+            reply += `\n\n_Showing 8 of ${arts.length} results_`;
+        }
+        return reply;
+    }
+
+    /* University */
+    if (/university|universities|deemed/i.test(msg)) {
+        const unis = BOT_KNOWLEDGE.byType('university');
+        lastSearchResults = unis;
+        return `🏛️ **Universities** (${unis.length}):\n\n${unis.map(c => `• ${c.name} — ${c.district}`).join('\n')}`;
+    }
+
+    /* District-specific */
+    const matchDist = districts.find(d => msg.includes(d.toLowerCase()));
+    if (matchDist) {
+        const dc = BOT_KNOWLEDGE.byDistrict(matchDist);
+        if (!dc.length) {
+            lastSearchResults = null;
+            return `ℹ️ No colleges listed yet for ${matchDist}.`;
+        }
+        lastSearchResults = dc;
+        
+        const preview = dc.slice(0, 8);
+        let reply = `🏫 **Colleges in ${matchDist}** (${dc.length} total):\n\n${preview.map((c, i) => `${i + 1}. ${c.name} [${c.type.toUpperCase()}]`).join('\n')}`;
+        
+        if (dc.length > 8) {
+            reply += `\n\n_Showing 8 of ${dc.length} results_`;
+        }
+        return reply;
+    }
+
+    /* Search by college name */
+    if (/find|search|where|which|about|tell me about|info|website|url|link/i.test(msg)) {
+        const term = msg.replace(/find|search|where|which|about|tell me about|info|website|url|link|college|the|is|what/gi, '').trim();
+        if (term.length >= 3) {
+            const found = all.filter(c => c.name.toLowerCase().includes(term));
+            if (found.length) {
+                lastSearchResults = found;
+                const preview = found.slice(0, 5);
+                let reply = `🔍 **Found ${found.length} result(s):**\n\n${preview.map(c => `• **${c.name}**\n  📍 ${c.district} | 🏷️ ${c.type.toUpperCase()}\n  🌐 ${c.url}`).join('\n\n')}`;
+                
+                if (found.length > 5) {
+                    reply += `\n\n_Showing 5 of ${found.length} results_`;
+                }
+                return reply;
+            }
+        }
+    }
+
+    /* Special queries */
+    if (/nit|national institute/i.test(msg)) {
+        lastSearchResults = null;
+        return `🏛️ **NIT Tiruchirappalli**\n📍 District: Tiruchirappalli\n🌐 https://www.nitt.edu\n🏆 Top engineering institute`;
+    }
+    if (/anna university/i.test(msg)) {
+        lastSearchResults = null;
+        return `🏛️ **Anna University**\n📍 District: Chennai\n🌐 https://www.annauniv.edu\n🏆 Premier technical university`;
+    }
+
+    /* Help */
+    if (/help|what can you|what do you/i.test(msg)) {
+        lastSearchResults = null;
+        return `🤖 I can help with:\n\n• **Show colleges** — "Show Chennai colleges"\n• **College type** — "Engineering colleges"\n• **Search** — "Find NIT Trichy"\n• **Stats** — "How many colleges total?"\n• **Districts** — "List all districts"`;
+    }
+
+    /* Goodbye */
+    if (/bye|goodbye|thanks|thank you/i.test(msg)) {
+        lastSearchResults = null;
+        return `😊 Thank you for using College Hub! Best of luck! 🎓`;
+    }
+
+    lastSearchResults = null;
+    return `🤔 I couldn't find that. Try:\n• "Show [District] colleges"\n• "Engineering colleges"\n• "Find Anna University"\n• "How many colleges?"`;
+}
+
+/* ===================== CHAT DOM HELPERS ===================== */
+const chatMessages = document.getElementById('chatMessages');
+const typingInd = document.getElementById('typingIndicator');
+const speakingBar = document.getElementById('speakingBar');
+
+function timeNow() {
+    return new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+}
+
+function appendMsg(text, role) {
+    const wrap = document.createElement('div');
+    wrap.className = `msg-bubble ${role}`;
+    
+    const bubble = document.createElement('div');
+    bubble.className = 'bubble-text';
+    bubble.innerHTML = text.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/\n/g, '<br>').replace(/_(.+?)_/g, '<em>$1</em>');
+    
+    const time = document.createElement('div');
+    time.className = 'bubble-time';
+    time.textContent = timeNow();
+    
+    wrap.appendChild(bubble);
+    wrap.appendChild(time);
+    
+    // Add "More Options" button if there are search results and this is a bot message
+    if (role === 'bot' && lastSearchResults && lastSearchResults.length > 5) {
+        const moreBtn = document.createElement('button');
+        moreBtn.className = 'more-options-btn';
+        moreBtn.textContent = `📋 Show all ${lastSearchResults.length} results`;
+        moreBtn.onclick = () => showAllResults();
+        wrap.appendChild(moreBtn);
+    }
+    
+    chatMessages.insertBefore(wrap, typingInd);
+    chatMessages.scrollTop = chatMessages.scrollHeight;
+}
+
+function showAllResults() {
+    if (!lastSearchResults) return;
+    
+    let fullList = `📋 **Complete Results (${lastSearchResults.length}):**\n\n`;
+    fullList += lastSearchResults.map((c, i) => `${i + 1}. **${c.name}**\n   📍 ${c.district} | 🏷️ ${c.type.toUpperCase()}\n   🌐 ${c.url}`).join('\n\n');
+    
+    appendMsg(fullList, 'bot');
+    speakText(`Here are all ${lastSearchResults.length} results.`);
+}
+
+function showTyping() {
+    typingInd.classList.add('show');
+    chatMessages.scrollTop = chatMessages.scrollHeight;
+}
+
+function hideTyping() {
+    typingInd.classList.remove('show');
+}
+
+/* ===================== SEND MESSAGE ===================== */
+function sendMessage(text) {
+    const msg = text || (document.getElementById('chatInput').value.trim());
+    if (!msg) return;
+    
+    document.getElementById('chatInput').value = '';
+    appendMsg(msg, 'user');
+    showTyping();
+    
+    setTimeout(() => {
+        hideTyping();
+        const reply = getBotReply(msg);
+        appendMsg(reply, 'bot');
+        speakText(reply.replace(/<[^>]+>/g,'').replace(/\*+/g, '').replace(/_+/g, ''));
+    }, 700 + Math.random() * 500);
+}
+
+document.getElementById('sendBtn').addEventListener('click', () => sendMessage());
+document.getElementById('chatInput').addEventListener('keydown', e => {
+    if (e.key === 'Enter') sendMessage();
+});
+document.querySelectorAll('.qr-btn').forEach(b => b.addEventListener('click', function() {
+    sendMessage(this.dataset.msg);
+}));
+
+/* ===================== CHATBOT OPEN/CLOSE ===================== */
+document.getElementById('chatbotToggle').addEventListener('click', () => {
+    const win = document.getElementById('chatbotWindow');
+    win.classList.toggle('open');
+    
+    if (win.classList.contains('open') && chatMessages.children.length <= 2) {
+        setTimeout(() => {
+            const totalColls = Object.values(collegeData).reduce((a, c) => a + c.length, 0);
+            appendMsg(`👋 Hi! I'm your **College Hub AI Assistant**.<br>I know about <strong>${totalColls} colleges</strong> across <strong>8 Tamil Nadu districts</strong>.<br><br>Ask me anything! 🎓`, 'bot');
+            speakText("Hello! I'm your College Hub AI Assistant. Ask me anything about colleges!");
+        }, 400);
+    }
+});
+
+document.getElementById('closeChatBtn').addEventListener('click', () => {
+    document.getElementById('chatbotWindow').classList.remove('open');
+    stopSpeaking();
+});
+
+/* ====================================================
+   TEXT-TO-SPEECH
+   ==================================================== */
+let currentUtterance = null;
+let isSpeaking = false;
+
+function speakText(text) {
+    if (!window.speechSynthesis) return;
+    stopSpeaking();
+    
+    const clean = text.replace(/[\*\#\_\•\→]/g, '').replace(/\n/g, ' ').replace(/\s+/g, ' ').trim();
+    if (!clean) return;
+    
+    currentUtterance = new SpeechSynthesisUtterance(clean);
+    currentUtterance.lang = 'en-IN';
+    currentUtterance.rate = 0.92;
+    currentUtterance.pitch = 1.05;
+    currentUtterance.volume = 1;
+    
+    const voices = speechSynthesis.getVoices();
+    const preferred = voices.find(v => /en-IN/i.test(v.lang)) || voices.find(v => /en-GB/i.test(v.lang)) || voices.find(v => /en/i.test(v.lang));
+    if (preferred) currentUtterance.voice = preferred;
+    
+    currentUtterance.onstart = () => {
+        isSpeaking = true;
+        speakingBar.classList.add('show');
+    };
+    currentUtterance.onend = () => {
+        isSpeaking = false;
+        speakingBar.classList.remove('show');
+    };
+    currentUtterance.onerror = () => {
+        isSpeaking = false;
+        speakingBar.classList.remove('show');
+    };
+    
+    speechSynthesis.speak(currentUtterance);
+}
+
+function stopSpeaking() {
+    if (window.speechSynthesis) {
+        speechSynthesis.cancel();
+    }
+    isSpeaking = false;
+    speakingBar.classList.remove('show');
+}
+
+document.getElementById('stopSpeakBtn').addEventListener('click', stopSpeaking);
+
+/* ====================================================
+   SPEECH RECOGNITION
+   ==================================================== */
+const voiceBtn = document.getElementById('voiceBtn');
+const voiceInd = document.getElementById('voiceIndicator');
+let recognition = null;
+let isListening = false;
+
+(function initSpeechRec() {
+    const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SpeechRec) {
+        voiceBtn.title = 'Voice not supported';
+        voiceBtn.style.opacity = '.4';
+        return;
+    }
+    
+    recognition = new SpeechRec();
+    recognition.lang = 'en-IN';
+    recognition.continuous = false;
+    recognition.interimResults = true;
+
+    recognition.onstart = () => {
+        isListening = true;
+        voiceBtn.classList.add('listening');
+        voiceInd.textContent = '🎤 Listening…';
+        stopSpeaking();
+    };
+    
+    recognition.onresult = e => {
+        const transcript = Array.from(e.results).map(r => r[0].transcript).join('');
+        document.getElementById('chatInput').value = transcript;
+        voiceInd.textContent = `🗣 "${transcript}"`;
+        
+        if (e.results[e.results.length - 1].isFinal) {
+            voiceBtn.classList.remove('listening');
+            isListening = false;
+            voiceInd.textContent = '✅ Got it!';
+            setTimeout(() => {
+                voiceInd.textContent = '';
+                sendMessage(transcript);
+            }, 400);
+        }
+    };
+    
+    recognition.onerror = e => {
+        voiceBtn.classList.remove('listening');
+        isListening = false;
+        voiceInd.textContent = `❌ Error: ${e.error}`;
+        setTimeout(() => voiceInd.textContent = '', 2500);
+    };
+    
+    recognition.onend = () => {
+        voiceBtn.classList.remove('listening');
+        isListening = false;
+        if (voiceInd.textContent === '🎤 Listening…') voiceInd.textContent = '';
+    };
+})();
+
+voiceBtn.addEventListener('click', () => {
+    if (!recognition) {
+        alert('Speech recognition not supported. Try Chrome or Edge.');
+        return;
+    }
+    
+    if (isListening) {
+        recognition.stop();
+    } else {
+        try {
+            recognition.start();
+        } catch (e) {
+            voiceInd.textContent = 'Click mic again';
+            setTimeout(() => voiceInd.textContent = '', 2000);
+        }
+    }
+});
+
+/* Load voices */
+if (window.speechSynthesis) {
+    speechSynthesis.onvoiceschanged = () => speechSynthesis.getVoices();
+}
+</script>
+</body>
+</html>
